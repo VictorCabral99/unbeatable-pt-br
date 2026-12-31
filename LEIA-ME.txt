@@ -1,0 +1,33 @@
+UNBEATABLE - Traducao PT-BR (interface, menus e textos de UI)
+v1.1.0 - para o build Epic/legendary 2.6.1-rc-1
+
+O QUE E:
+Traducao parcial para portugues do Brasil: menus, tela de setup, opcoes,
+acessibilidade, conquistas, notificacoes, prompts de tutorial e nomes de
+falantes. Os DIALOGOS DA HISTORIA continuam em ingles (o roteiro Yarn nunca
+foi traduzido). Texto base: traducao da PKG Traducoes, completada com as
+entradas que faltavam.
+
+COMO INSTALAR (sem script: so copiar e substituir):
+  1. Feche o jogo.
+  2. Faca backup dos arquivos originais (veja os caminhos no README.md) -
+     e por ele que voce volta ao ingles depois.
+  3. Extraia este zip.
+  4. Copie a pasta UNBEATABLE_Data que esta aqui dentro para a pasta do
+     jogo (a que ja tem uma pasta UNBEATABLE_Data, por exemplo
+     .../UnbeatablejDJPO/) e confirme substituir os arquivos.
+     - Windows (Heroic/Epic): costuma ficar em ...\UnbeatablejDJPO\
+     - Steam Deck: faça no modo Desktop (Dolphin), na pasta do jogo
+     Alternativa: copie as pastas StreamingAssets e Managed daqui para
+     dentro da UNBEATABLE_Data do jogo, substituindo.
+  5. Abra o jogo; o idioma ja aparece como Portugues no seletor.
+
+VOLTAR AO INGLES:
+  Copie de volta os arquivos originais do seu backup, ou use "Verificar
+  arquivos" (Verify files) no Heroic/launcher para restaurar os arquivos
+  do jogo.
+
+Build testado: 2.6.1-rc-1 (Epic/Heroic). Se uma atualizacao do jogo mudar
+os arquivos, a traducao pode parar de funcionar ate sair uma versao nova.
+
+Detalhes, checksums e creditos: README.md

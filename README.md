@@ -24,9 +24,9 @@ Tabelas do Unity Localization: **1.982 entradas** em 8 tabelas (Arcade 716, Trig
 
 ## Arquivos do patch
 
-Todos trocam arquivos dentro de `UNBEATABLE_Data/`:
+A pasta `UNBEATABLE_Data/` deste repositório espelha a pasta `UNBEATABLE_Data/` do jogo. São só estes 4 arquivos, que substituem os originais:
 
-| Arquivo | Destino | O que faz |
+| Arquivo | Destino (dentro de `UNBEATABLE_Data/`) | O que faz |
 |---|---|---|
 | `catalog.bin` | `StreamingAssets/aa/catalog.bin` | Ajusta o CRC/tamanho dos bundles reempacotados (o Addressables confere isso ao carregar) |
 | `localization-string-tables-english_assets_all.bundle` | `StreamingAssets/aa/StandaloneWindows64/` | Tabelas de texto em PT-BR (o jogo usa a tabela "english" com o locale renomeado) |
@@ -44,55 +44,25 @@ MD5 esperado (build 2.6.1-rc-1):
 
 ## Instalação
 
-Feche o jogo antes. O instalador confere o MD5 dos arquivos atuais, faz backup dos originais em `UNBEATABLE_ptbr_backup/` (ao lado de `UNBEATABLE_Data/`) e só troca o que bate com o build esperado.
+Não tem instalador nem script: é só copiar e substituir os arquivos.
 
-### Steam Deck / Linux (Heroic / jogo via Proton)
+1. Feche o jogo.
+2. Faça backup dos 4 arquivos originais (os caminhos estão na tabela acima) — é a sua forma de voltar ao inglês depois.
+3. Baixe o zip da última release e extraia.
+4. Copie a pasta `UNBEATABLE_Data` que veio no zip para a pasta do jogo (a que já contém a `UNBEATABLE_Data` original, por exemplo `.../UnbeatablejDJPO/`) e confirme **substituir os arquivos**. Os outros arquivos do jogo não são tocados.
+   - **Windows (Heroic / Epic):** costuma ficar em `...\UnbeatablejDJPO\` (ex.: `D:\Heroic\UnbeatablejDJPO\`).
+   - **Steam Deck / Linux (Heroic, jogo via Proton):** faça no modo Desktop (Dolphin), na mesma pasta do jogo no SD/SSD.
+   - **Alternativa:** copie as pastas `StreamingAssets` e `Managed` do zip para dentro da `UNBEATABLE_Data` do jogo, substituindo os 3 arquivos que já existem lá.
+5. Abra o jogo. O idioma já aparece como **Português** no seletor.
 
-```bash
-chmod +x install.sh
-./install.sh
-```
+### Voltar ao inglês (desinstalar)
 
-O script procura a pasta `UNBEATABLE_Data` sozinho. Se não achar (o Deck usa `/run/media/...`), passe o caminho:
-
-```bash
-./install.sh "/run/media/deck/SD Deck/Games/UnbeatablejDJPO/UNBEATABLE_Data"
-```
-
-### Windows
-
-```bat
-install.bat
-```
-
-ou
-
-```powershell
-powershell -ExecutionPolicy Bypass -File install.ps1
-```
-
-Se a detecção automática não achar:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File install.ps1 -DataDir "D:\Heroic\UnbeatablejDJPO\UNBEATABLE_Data"
-```
-
-### Manual
-
-Copie os 4 arquivos de `files/` para os destinos da tabela acima, dentro de `UNBEATABLE_Data/` (faça backup dos originais antes).
-
-### Desinstalar
-
-```bash
-./install.sh --restore                       # Linux / Deck
-powershell -File install.ps1 -Restore        # Windows
-```
-
-ou, se preferir, copie de volta o conteúdo de `UNBEATABLE_ptbr_backup/`.
+- Copie de volta os 4 arquivos originais do seu backup, ou
+- No Heroic/launcher, use **Verificar arquivos** (Verify files) para restaurar os arquivos do jogo.
 
 ### Se o jogo atualizar
 
-Se um arquivo atual não bater com o MD5 esperado, o instalador mantém o arquivo como está e avisa. Para forçar: `--force` (Linux) / `-Force` (Windows). Atualizações do jogo podem quebrar a lista de traduções; nesse caso, use "Verify files" do Heroic e reinstale o patch, ou aguarde uma versão compatível.
+Se a tradução sumir depois de uma atualização, copie os arquivos de novo. Se o jogo mudar o formato dos arquivos (MD5 diferente do da tabela), a tradução pode não funcionar nesse build novo até sair uma versão atualizada. Os MD5 da tabela servem para conferir se o seu build é o mesmo (2.6.1-rc-1).
 
 ## Como foi feito
 
@@ -104,6 +74,6 @@ Se um arquivo atual não bater com o MD5 esperado, o instalador mantém o arquiv
 ## Créditos e aviso
 
 - Texto base das tabelas: **PKG Traduções** (tradução PT-BR do UNBEATABLE para PC).
-- Entradas adicionais, correções, reempacotamento e instaladores: **VictorCabral99**.
+- Entradas adicionais, correções e empacotamento: **VictorCabral99**.
 - Projeto de fã, sem fins comerciais. Não contém o jogo; os arquivos são assets de localização modificados do build 2.6.1-rc-1 e exigem uma cópia original do jogo. Se o autor/publisher pedir, o repositório sai do ar.
 - Achou uma frase sem sentido ou quebrada? Abra uma issue com a tela e o texto.
